@@ -72,5 +72,5 @@ No modules.
 | ---- | ----------- |
 | <a name="output_bucket_arn"></a> [bucket\_arn](#output\_bucket\_arn) | Bucket ARN. |
 | <a name="output_bucket_id"></a> [bucket\_id](#output\_bucket\_id) | Bucket name. |
-| <a name="output_read_write_policy_json"></a> [read\_write\_policy\_json](#output\_read\_write\_policy\_json) | Least-privilege IAM policy document: list this bucket and read, write and delete its objects. Attach it to a role. |
+| <a name="output_read_write_policy_json"></a> [read\_write\_policy\_json](#output\_read\_write\_policy\_json) | Least-privilege IAM policy document: list this bucket and read, write and delete its objects, plus use of the KMS key when one is set. Attach it to a role. |
 <!-- END_TF_DOCS -->

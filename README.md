@@ -16,7 +16,7 @@ Every package has a fixed scope and a stated list of what is not included. Anyth
 
 ## Samples
 
-- **[Review and fix](terraform/01-review-and-fix):** a flawed config (open SSH, wildcard IAM policy, no public access block) with a written review and the fix. 15 failed Checkov checks before, 0 after.
+- **[Review and fix](terraform/01-review-and-fix):** a flawed config (open SSH, wildcard IAM policy, no public access block) with a written review and the fix. 15 failed Checkov checks before; after, 9 fixed, 6 skipped with documented reasons, 0 failing.
 - **[S3 module](terraform/02-s3-module):** a reusable bucket module with secure defaults, an IAM policy output, tests and generated docs.
 
 ## How the work is checked

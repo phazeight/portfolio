@@ -4,7 +4,7 @@ A fictional Terraform configuration with realistic flaws, a written review, and 
 
 - `before/`: the starting point. It passes `terraform validate` and fails 15 Checkov checks on purpose.
 - `REVIEW.md`: the deliverable a buyer receives: findings ranked by risk, the fix for each, and what needs a decision.
-- `after/`: the fixed configuration. 0 failed Checkov checks.
+- `after/`: the fixed configuration. 0 failing Checkov checks: 9 of the 15 fixed, 6 skipped with a documented reason (see `REVIEW.md`).
 
 ## Scope and what is not included
 

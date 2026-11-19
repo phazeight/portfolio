@@ -31,8 +31,17 @@ run "defaults_are_secure" {
   }
 
   assert {
-    condition     = strcontains(aws_s3_bucket_policy.this.policy, "aws:SecureTransport")
-    error_message = "Bucket policy must deny non-TLS requests."
+    condition = (
+      jsondecode(aws_s3_bucket_policy.this.policy).Statement[0].Effect == "Deny" &&
+      jsondecode(aws_s3_bucket_policy.this.policy).Statement[0].Principal == "*" &&
+      jsondecode(aws_s3_bucket_policy.this.policy).Statement[0].Condition.Bool["aws:SecureTransport"] == "false"
+    )
+    error_message = "Bucket policy must deny every principal when the request is not over TLS."
+  }
+
+  assert {
+    condition     = !strcontains(output.read_write_policy_json, "kms:")
+    error_message = "Without a KMS key the IAM policy must not mention KMS."
   }
 }
 
@@ -49,6 +58,23 @@ run "kms_key_switches_algorithm" {
       one(r.apply_server_side_encryption_by_default).sse_algorithm
     ]) == "aws:kms"
     error_message = "A KMS key must switch encryption to aws:kms."
+  }
+
+  assert {
+    condition = one([
+      for r in aws_s3_bucket_server_side_encryption_configuration.this.rule :
+      one(r.apply_server_side_encryption_by_default).kms_master_key_id
+    ]) == var.kms_key_arn
+    error_message = "The configured KMS key must be the one used for encryption."
+  }
+
+  assert {
+    condition = alltrue([
+      strcontains(output.read_write_policy_json, "kms:Decrypt"),
+      strcontains(output.read_write_policy_json, "kms:GenerateDataKey"),
+      strcontains(output.read_write_policy_json, var.kms_key_arn),
+    ])
+    error_message = "With a KMS key the IAM policy must allow kms:Decrypt and kms:GenerateDataKey on that key."
   }
 }
 
