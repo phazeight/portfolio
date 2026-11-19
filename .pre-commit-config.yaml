@@ -11,8 +11,6 @@ repos:
         args:
           - --args=--config=__GIT_WORKING_DIR__/.tflint.hcl
       - id: terraform_docs
-        args:
-          - --args=--config=__GIT_WORKING_DIR__/.terraform-docs.yml
       - id: terraform_checkov
         exclude: ^terraform/01-review-and-fix/before/
         args:
