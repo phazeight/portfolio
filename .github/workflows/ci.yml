@@ -22,6 +22,11 @@ jobs:
         with:
           tflint_version: v0.53.0
 
+      - name: Install tflint plugins
+        run: tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
