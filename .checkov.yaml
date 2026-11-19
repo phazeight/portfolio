@@ -1,0 +1,6 @@
+framework:
+  - terraform
+quiet: true
+compact: true
+skip-path:
+  - terraform/01-review-and-fix/before
