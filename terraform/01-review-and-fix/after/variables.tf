@@ -14,6 +14,11 @@ variable "admin_cidr" {
   description = "CIDR allowed to reach the app over HTTPS. Never 0.0.0.0/0 for admin access."
   type        = string
   default     = "10.0.0.0/16"
+
+  validation {
+    condition     = can(cidrhost(var.admin_cidr, 0)) && !endswith(var.admin_cidr, "/0")
+    error_message = "admin_cidr must be a valid IPv4 CIDR and must not be open to the internet (/0)."
+  }
 }
 
 variable "tags" {

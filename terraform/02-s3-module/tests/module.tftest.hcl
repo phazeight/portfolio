@@ -1,4 +1,10 @@
-mock_provider "aws" {}
+mock_provider "aws" {
+  mock_data "aws_partition" {
+    defaults = {
+      partition = "aws"
+    }
+  }
+}
 
 variables {
   bucket_name = "acme-demo-artifacts"
@@ -63,6 +69,22 @@ run "defaults_are_secure" {
   assert {
     condition     = length(jsondecode(output.read_write_policy_json).Statement) == 2
     error_message = "Without a KMS key the IAM policy must have exactly two statements."
+  }
+}
+
+run "arns_follow_partition" {
+  command = plan
+
+  override_data {
+    target = data.aws_partition.current
+    values = {
+      partition = "aws-us-gov"
+    }
+  }
+
+  assert {
+    condition     = jsondecode(output.read_write_policy_json).Statement[0].Resource == ["arn:aws-us-gov:s3:::acme-demo-artifacts"]
+    error_message = "Bucket ARNs must use the current partition, not a hardcoded arn:aws."
   }
 }
 
