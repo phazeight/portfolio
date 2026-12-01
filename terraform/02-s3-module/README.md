@@ -64,7 +64,7 @@ No modules.
 | <a name="input_force_destroy"></a> [force\_destroy](#input\_force\_destroy) | Allow destroying a non-empty bucket. Leave false for anything that matters. | `bool` | `false` | no |
 | <a name="input_kms_key_arn"></a> [kms\_key\_arn](#input\_kms\_key\_arn) | KMS key ARN for encryption. When null, the bucket uses AES256 (SSE-S3). | `string` | `null` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags applied to every resource. | `map(string)` | `{}` | no |
-| <a name="input_versioning_enabled"></a> [versioning\_enabled](#input\_versioning\_enabled) | Keep object versions. | `bool` | `true` | no |
+| <a name="input_versioning_enabled"></a> [versioning\_enabled](#input\_versioning\_enabled) | Keep object versions. Setting false suspends versioning: existing versions are kept, new objects are not versioned. S3 cannot turn versioning fully off once it has been on. | `bool` | `true` | no |
 
 ## Outputs
 

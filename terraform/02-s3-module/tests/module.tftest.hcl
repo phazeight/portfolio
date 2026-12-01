@@ -43,6 +43,40 @@ run "defaults_are_secure" {
     condition     = !strcontains(output.read_write_policy_json, "kms:")
     error_message = "Without a KMS key the IAM policy must not mention KMS."
   }
+
+  assert {
+    condition = (
+      jsondecode(output.read_write_policy_json).Statement[0].Action == ["s3:ListBucket"] &&
+      jsondecode(output.read_write_policy_json).Statement[0].Resource == ["arn:aws:s3:::acme-demo-artifacts"]
+    )
+    error_message = "The IAM policy must allow s3:ListBucket on the bucket itself only."
+  }
+
+  assert {
+    condition = (
+      toset(jsondecode(output.read_write_policy_json).Statement[1].Action) == toset(["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]) &&
+      jsondecode(output.read_write_policy_json).Statement[1].Resource == ["arn:aws:s3:::acme-demo-artifacts/*"]
+    )
+    error_message = "The IAM policy must allow get, put and delete on the bucket's objects only."
+  }
+
+  assert {
+    condition     = length(jsondecode(output.read_write_policy_json).Statement) == 2
+    error_message = "Without a KMS key the IAM policy must have exactly two statements."
+  }
+}
+
+run "versioning_can_be_suspended" {
+  command = plan
+
+  variables {
+    versioning_enabled = false
+  }
+
+  assert {
+    condition     = aws_s3_bucket_versioning.this.versioning_configuration[0].status == "Suspended"
+    error_message = "versioning_enabled = false must suspend versioning."
+  }
 }
 
 run "kms_key_switches_algorithm" {
@@ -93,6 +127,26 @@ run "rejects_short_name" {
 
   variables {
     bucket_name = "ab"
+  }
+
+  expect_failures = [var.bucket_name]
+}
+
+run "rejects_reserved_prefix" {
+  command = plan
+
+  variables {
+    bucket_name = "xn--acme-artifacts"
+  }
+
+  expect_failures = [var.bucket_name]
+}
+
+run "rejects_reserved_suffix" {
+  command = plan
+
+  variables {
+    bucket_name = "acme-artifacts-s3alias"
   }
 
   expect_failures = [var.bucket_name]
