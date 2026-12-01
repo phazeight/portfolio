@@ -19,14 +19,14 @@ A small, reusable S3 bucket module with secure defaults: encryption on, versioni
 
 ```hcl
 module "artifacts" {
-  source = "./terraform/02-s3-module"
+  source = "git::https://github.com/phazeight/portfolio.git//terraform/02-s3-module?ref=v1.0.0"
 
   bucket_name = "example-company-build-artifacts"
   tags        = { environment = "demo" }
 }
 ```
 
-See `examples/basic` for a complete example. Run the tests with `terraform init -backend=false && terraform test`.
+Pin `ref` to a release tag so the module only changes when you choose. See `examples/basic` for a complete example. Run the tests with `terraform init -backend=false && terraform test`.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -34,13 +34,13 @@ See `examples/basic` for a complete example. Run the tests with `terraform init 
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6.0 |
 
 ## Providers
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.100.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.73.0 |
 
 ## Modules
 
@@ -55,6 +55,7 @@ No modules.
 | [aws_s3_bucket_public_access_block.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_public_access_block) | resource |
 | [aws_s3_bucket_server_side_encryption_configuration.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_server_side_encryption_configuration) | resource |
 | [aws_s3_bucket_versioning.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_versioning) | resource |
+| [aws_partition.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/partition) | data source |
 
 ## Inputs
 
@@ -64,7 +65,7 @@ No modules.
 | <a name="input_force_destroy"></a> [force\_destroy](#input\_force\_destroy) | Allow destroying a non-empty bucket. Leave false for anything that matters. | `bool` | `false` | no |
 | <a name="input_kms_key_arn"></a> [kms\_key\_arn](#input\_kms\_key\_arn) | KMS key ARN for encryption. When null, the bucket uses AES256 (SSE-S3). | `string` | `null` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags applied to every resource. | `map(string)` | `{}` | no |
-| <a name="input_versioning_enabled"></a> [versioning\_enabled](#input\_versioning\_enabled) | Keep object versions. | `bool` | `true` | no |
+| <a name="input_versioning_enabled"></a> [versioning\_enabled](#input\_versioning\_enabled) | Keep object versions. Setting false suspends versioning: existing versions are kept, new objects are not versioned. S3 cannot turn versioning fully off once it has been on. | `bool` | `true` | no |
 
 ## Outputs
 

@@ -12,14 +12,14 @@ Checkov result: **15 failed checks before, 0 failed after** (6 documented skips,
 
 | # | Risk | Finding | Fix in `after/` | Checks |
 |---|------|---------|-----------------|--------|
-| 1 | High | Security group allows SSH (22) from `0.0.0.0/0` | Ingress is HTTPS (443) from one CIDR set by `admin_cidr`; reach hosts through SSM or a bastion instead of SSH | CKV_AWS_24 |
+| 1 | High | Security group allows SSH (22) from `0.0.0.0/0` | Ingress is HTTPS (443) from one CIDR set by `admin_cidr`, which rejects `/0`; reach hosts through SSM or a bastion instead of SSH | CKV_AWS_24 |
 | 2 | High | IAM policy allows `s3:*` on `Resource = "*"` | Scoped to list on the one bucket, get and put on its objects | CKV_AWS_288, 289, 290, 355 |
 | 3 | High | Bucket has no public access block | All four public access block flags on | CKV2_AWS_6 |
 | 4 | Medium | Egress allows all protocols to everywhere | HTTPS (443) out only; widen only if the app needs it | CKV_AWS_382 |
 | 5 | Medium | Bucket versioning off | Versioning enabled | CKV_AWS_21 |
 | 6 | Medium | Encryption left implicit | AES256 set explicitly (S3 encrypts new buckets by default, but explicit config is auditable); a KMS key is the upgrade path | n/a (CKV_AWS_19 already passes; CKV_AWS_145, which requires KMS, is skipped) |
 | 7 | Low | Security group has no description on the group or its rules | Descriptions added | CKV_AWS_23 |
-| 8 | Low | Provider not version-pinned, no `required_version` | `versions.tf` sets a minimum Terraform of `>= 1.9` and pins the AWS provider to `~> 5.0` | n/a |
+| 8 | Low | Provider not version-pinned, no `required_version` | `versions.tf` sets a minimum Terraform of `>= 1.9` and pins the AWS provider to `~> 6.0` | n/a |
 | 9 | Low | Region and bucket name hardcoded, no tags | Variables with defaults, `default_tags` on the provider | n/a |
 | 10 | Low | Security group uses the default VPC implicitly | `vpc_id` is now a required variable | n/a |
 
