@@ -10,9 +10,8 @@ Terraform and AWS infrastructure work by Phazeight Systems LLC. This repo holds 
 |---|---|---|
 | Basic | Review of one module or configuration: ranked findings, fixed version | [01-review-and-fix](terraform/01-review-and-fix) |
 | Standard | One small piece of infrastructure, built, tested and documented | [02-s3-module](terraform/02-s3-module) |
-| Premium | Import or refactor an existing setup into clean modules | Coming later |
 
-Every package has a fixed scope and a stated list of what is not included. Anything bigger is a custom offer.
+Every package has a fixed scope and a stated list of what is not included. Anything bigger, such as importing or refactoring an existing setup into modules, is a custom offer.
 
 ## Samples
 
@@ -23,7 +22,13 @@ Every package has a fixed scope and a stated list of what is not included. Anyth
 
 Every push runs [pre-commit](.pre-commit-config.yaml) (`terraform fmt`, `validate`, `tflint`, `terraform-docs`, Checkov) and the module tests (`terraform test` with a mocked AWS provider: no credentials, no cost). See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
-To run it yourself:
+To run it yourself you need:
+
+- Terraform 1.9 or later
+- [tflint](https://github.com/terraform-linters/tflint) and [terraform-docs](https://terraform-docs.io/) on your `PATH`
+- Python 3.12 for pre-commit and Checkov
+
+Then:
 
 ```sh
 pip install pre-commit==4.7.0 checkov==3.4.5

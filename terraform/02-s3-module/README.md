@@ -19,14 +19,14 @@ A small, reusable S3 bucket module with secure defaults: encryption on, versioni
 
 ```hcl
 module "artifacts" {
-  source = "./terraform/02-s3-module"
+  source = "git::https://github.com/phazeight/portfolio.git//terraform/02-s3-module?ref=v1.0.0"
 
   bucket_name = "example-company-build-artifacts"
   tags        = { environment = "demo" }
 }
 ```
 
-See `examples/basic` for a complete example. Run the tests with `terraform init -backend=false && terraform test`.
+Pin `ref` to a release tag so the module only changes when you choose. See `examples/basic` for a complete example. Run the tests with `terraform init -backend=false && terraform test`.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
