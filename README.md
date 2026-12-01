@@ -26,7 +26,7 @@ Every push runs [pre-commit](.pre-commit-config.yaml) (`terraform fmt`, `validat
 To run it yourself:
 
 ```sh
-pip install pre-commit checkov
+pip install pre-commit==4.7.0 checkov==3.4.5
 pre-commit run --all-files
 cd terraform/02-s3-module && terraform init -backend=false && terraform test
 ```
